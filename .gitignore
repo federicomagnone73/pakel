@@ -1,0 +1,5 @@
+# Version: 20261213.192200
+.dev.vars
+.env
+.wrangler/
+node_modules/
