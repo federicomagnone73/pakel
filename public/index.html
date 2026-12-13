@@ -1,0 +1,99 @@
+<!-- Version: 20261213.192200 -->
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SSH Keygen Studio - Cloudflare API</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo-badge">SSH</span>
+      <h1>SSH Keygen Studio</h1>
+    </div>
+    <span class="version-pill">v20261213.192200</span>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <h2>Configurazione e Generazione Chiavi</h2>
+      <p class="subtitle">
+        Genera una coppia di chiavi <strong>Ed25519</strong> per l'accesso SSH senza password sui tuoi server Linux.
+      </p>
+
+      <div class="form-grid">
+        <div class="form-group">
+          <label for="apiToken">API Bearer Token</label>
+          <div class="input-row">
+            <input
+              type="password"
+              id="apiToken"
+              placeholder="Inserisci API_TOKEN (es. cf_ssh_test_...)"
+              autocomplete="off"
+            />
+            <button type="button" id="toggleTokenBtn" class="btn btn-secondary">Mostra</button>
+            <button type="button" id="checkHealthBtn" class="btn btn-secondary">Verifica API</button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="keyComment">Commento / Etichetta Chiave (opzionale)</label>
+          <input
+            type="text"
+            id="keyComment"
+            placeholder="es. admin@server-produzione"
+            value="deploy@server"
+          />
+        </div>
+      </div>
+
+      <div class="actions">
+        <button type="button" id="generateBtn" class="btn btn-primary">
+          Genera Coppia di Chiavi SSH
+        </button>
+      </div>
+
+      <div id="statusBanner" class="status-banner hidden" role="alert"></div>
+    </section>
+
+    <section id="resultsSection" class="results-grid hidden">
+      <article class="card">
+        <div class="card-header">
+          <div>
+            <h3>Chiave Pubblica (<code>id_ed25519.pub</code>)</h3>
+            <small>Da copiare su <code>~/.ssh/authorized_keys</code> del server</small>
+          </div>
+          <div class="btn-group">
+            <button type="button" id="copyPubBtn" class="btn btn-secondary">Copia</button>
+            <button type="button" id="downloadPubBtn" class="btn btn-success">Scarica .pub</button>
+          </div>
+        </div>
+        <textarea id="publicKeyOutput" readonly rows="4"></textarea>
+      </article>
+
+      <article class="card">
+        <div class="card-header">
+          <div>
+            <h3>Chiave Privata (<code>id_ed25519</code>)</h3>
+            <small>Da conservare sul client con permessi <code>chmod 600 id_ed25519</code></small>
+          </div>
+          <div class="btn-group">
+            <button type="button" id="copyPrivBtn" class="btn btn-secondary">Copia</button>
+            <button type="button" id="downloadPrivBtn" class="btn btn-success">Scarica Privata</button>
+          </div>
+        </div>
+        <textarea id="privateKeyOutput" readonly rows="8"></textarea>
+      </article>
+
+      <article class="card full-width">
+        <h3>Comandi rapidi per configurare il server</h3>
+        <pre id="sshInstallCmd"></pre>
+      </article>
+    </section>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>
